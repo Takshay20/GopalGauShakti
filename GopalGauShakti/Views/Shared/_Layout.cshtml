@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - GopalGauShakti</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/GopalGauShakti.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header style="background:#2f6b3c;color:white;padding:15px;text-align:center;">
+        <h1>Gopal Gau Shakti Bio Product</h1>
+        <nav style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+
+            <div>
+                <a href="/" style="color:white;text-decoration:none;">Home</a>
+                <a href="/Home/About" style="color:white;text-decoration:none;">About</a>
+                <a href="/Home/Products" style="color:white;text-decoration:none;">Products</a>
+                <a href="/Home/Organic" style="color:white;text-decoration:none;">Why Organic</a>
+                <a href="/Home/Contact" style="color:white;text-decoration:none;">Contact</a>
+            </div>
+
+            <div id="navCart" style="cursor:pointer;font-size:18px;">
+                🛒 <span id="cartCount">0</span>
+            </div>
+        </nav>
+
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+  
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    <a href="https://wa.me/919336585443"
+       style="position:fixed;bottom:20px;right:20px;
+          background:#25d366;color:white;padding:15px;
+          border-radius:50%;text-decoration:none;">
+        💬
+    </a>
+    <footer>
+        © 2026 - GopalGauShakti - <a href="/Home/Privacy">
+    </footer>
+</body>
+</html>

@@ -1,0 +1,123 @@
+﻿@model List<GopalGauShakti.Models.Product>
+<div id="cartPopup" style="display:none; position:fixed; top:60px; right:10px;
+background:#fff; width:250px; padding:15px; border-radius:8px;
+box-shadow:0 0 10px rgba(0,0,0,.2); z-index:999;">
+    <h4>🛒 Your Cart</h4>
+    <ul id="cartItems"></ul>
+    <p><b>Total: ₹ <span id="cartTotal">0</span></b></p>
+    <button onclick="sendWhatsApp()">Checkout</button>
+</div>
+
+<h2>Our Products</h2>
+
+<input type="text" id="searchBox" placeholder="Search products..."
+       style="width:100%;padding:10px;margin:15px 0;border:1px solid #ccc;border-radius:6px;">
+
+@* <div id="cartBox">
+    <h3>🛒 Cart</h3>
+    <ul id="cartItems"></ul>
+    <p><b>Total: ₹ <span id="cartTotal">0</span></b></p>
+    <button onclick="sendWhatsApp()">Checkout on WhatsApp</button>
+</div> *@
+
+<div class="products">
+    @foreach (var p in Model)
+    {
+        <div class="card">
+            <a href="/Home/Details/@p.ProductId">
+                <img src="@p.ImagePath" />
+            </a>
+
+            <h3>@p.Name</h3>
+            <p><b>₹ @p.Price</b> / @p.BaseQuantity @p.Unit</p>
+
+            <div class="btnRow">
+                <button class="addCart"
+                        data-name="@p.Name"
+                        data-price="@p.Price">
+                    Add to Cart
+                </button>
+
+                <a href="https://wa.me/919336585443?text=I want to order @p.Name"
+                   class="whatsappBtn">
+                    Order
+                </a>
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    let cart = [];
+    let total = 0;
+
+    document.getElementById("searchBox").addEventListener("keyup", function () {
+        let filter = this.value.toLowerCase();
+        let cards = document.querySelectorAll(".card");
+
+        cards.forEach(card => {
+            let text = card.innerText.toLowerCase();
+            card.style.display = text.includes(filter) ? "block" : "none";
+        });
+    });
+
+    document.querySelectorAll(".addCart").forEach(btn => {
+        btn.addEventListener("click", () => {
+            let name = btn.dataset.name;
+            let price = parseFloat(btn.dataset.price);
+
+            cart.push({ name, price });
+            total += price;
+            updateCart();
+        });
+    });
+
+        function updateCart() {
+        let list = document.getElementById("cartItems");
+        if (list) {
+            list.innerHTML = "";
+            cart.forEach(item => {
+                let li = document.createElement("li");
+                li.textContent = item.name + " - ₹" + item.price;
+                list.appendChild(li);
+            });
+            document.getElementById("cartTotal").textContent = total;
+        }
+
+        // Update navbar count safely
+        let navCount = document.getElementById("cartCount");
+        if (navCount) {
+            navCount.innerText = cart.length;
+        }
+    }
+
+
+    function sendWhatsApp() {
+        let msg = "I want to order:\n";
+        cart.forEach(i => msg += i.name + " - ₹" + i.price + "\n");
+        msg += "Total: ₹" + total;
+
+        window.open("https://wa.me/919336585443?text=" + encodeURIComponent(msg));
+    }
+    document.getElementById("cartCount").innerText = cart.length;
+        document.addEventListener("DOMContentLoaded", () => {
+        let navCart = document.getElementById("navCart");
+        if (navCart) {
+            navCart.addEventListener("click", () => {
+                let popup = document.getElementById("cartPopup");
+                popup.style.display = popup.style.display === "block" ? "none" : "block";
+            });
+        }
+    });
+        document.addEventListener("click", function (e) {
+        let popup = document.getElementById("cartPopup");
+        let navCart = document.getElementById("navCart");
+
+        if (!popup || !navCart) return;
+
+        if (!popup.contains(e.target) && !navCart.contains(e.target)) {
+            popup.style.display = "none";
+        }
+    });
+
+</script>

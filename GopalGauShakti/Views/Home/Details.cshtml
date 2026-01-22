@@ -1,0 +1,30 @@
+﻿
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+@model GopalGauShakti.Models.Product
+
+<h2>@Model.Name</h2>
+
+<img src="@Model.ImagePath" style="width:100%;max-width:350px;border-radius:8px;" />
+
+<p><b>Pack:</b> @Model.PackInfo</p>
+<p><b>Price:</b> ₹ @Model.Price</p>
+<p><b>Use:</b> @Model.UseInfo</p>
+
+@if (!string.IsNullOrEmpty(Model.NutrientInfo))
+{
+    <p><b>Nutrient Analysis:</b> @Model.NutrientInfo</p>
+}
+
+<p><b>Benefits:</b> @Model.Benefits</p>
+
+<div style="margin:10px 0;padding:10px;background:#fff3cd;border-radius:6px;">
+    🚚 @Model.DeliveryNote
+</div>
+
+<a href="https://wa.me/919336585443?text=I want to order @Model.Name"
+   class="whatsappBtn">Order / Enquiry</a>
